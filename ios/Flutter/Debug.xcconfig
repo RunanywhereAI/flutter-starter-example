@@ -1,2 +1,5 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
 #include "Generated.xcconfig"
+// The libraries of the RunAnywhere SDK are built for the arm64 simulator only. This has to stay below
+// Generated.xcconfig, where Flutter sets the same value without x86_64.
+EXCLUDED_ARCHS[sdk=iphonesimulator*]=i386 x86_64
