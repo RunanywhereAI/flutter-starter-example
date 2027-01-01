@@ -4,7 +4,6 @@ import 'package:runanywhere/runanywhere.dart';
 import 'package:runanywhere_llamacpp/runanywhere_llamacpp.dart';
 import 'package:runanywhere_mlx/runanywhere_mlx.dart';
 import 'package:runanywhere_onnx/runanywhere_onnx.dart';
-import 'package:runanywhere_qhexrt/runanywhere_qhexrt.dart';
 
 import 'services/model_service.dart';
 import 'theme/app_theme.dart';
@@ -22,12 +21,6 @@ void main() async {
 
   // Apple MLX (physical iOS devices only; safe no-op elsewhere).
   await MLX.register();
-
-  // QHexRT Qualcomm Hexagon NPU (Android/Snapdragon only; safe no-op
-  // elsewhere — register() rejects internally on unsupported parts).
-  if (QHexRT.isAvailable) {
-    await QHexRT.register();
-  }
 
   // Register models
   await ModelService.registerDefaultModels();

@@ -21,7 +21,7 @@ class ModelService extends ChangeNotifier {
   // carries a second, larger row (families ordered small -> large, as in the
   // reference) so the Vision view can be pointed at a higher-quality VLM.
   static const String llmModelId = 'qwen3.5-0.8b-q4_k_m';
-  static const String vlmModelId = 'smolvlm-500m-instruct-q8_0';
+  static const String vlmModelId = 'lfm2.5-vl-450m-q4_k_m';
   static const String vlmLfm25ModelId = 'lfm2.5-vl-3b-q4_k_m';
   static const String sttModelId = 'sherpa-onnx-whisper-tiny.en';
   static const String ttsModelId = 'vits-piper-en_US-lessac-medium';
@@ -31,7 +31,7 @@ class ModelService extends ChangeNotifier {
   // Display names, kept beside the ids they belong to so a caller can name the
   // model without reaching into the registration block below.
   static const String llmModelName = 'Qwen3.5 0.8B Q4_K_M';
-  static const String vlmModelName = 'SmolVLM 500M Instruct';
+  static const String vlmModelName = 'LFM2.5-VL 450M Q4_K_M';
   static const String vlmLfm25ModelName = 'LFM2.5-VL 3B';
   static const String sttModelName = 'Sherpa Whisper Tiny (ONNX)';
   static const String ttsModelName = 'Piper TTS (US English - Medium)';
@@ -150,35 +150,42 @@ class ModelService extends ChangeNotifier {
       debugPrint('Failed to register LLM model: $e');
     }
 
-    // VLM Model - SmolVLM 500M Instruct (vision-language, archive bundle).
-    // tar.gz with a directory-based layout (weights + mmproj projector).
+    // VLM Model - LFM2.5-VL 450M (LiquidAI), multi-file: Q4_K_M weights plus
+    // the matching mmproj vision projector. BOTH files are required: without
+    // the mmproj the model still loads, as text-only, and silently ignores
+    // every image. Both land in the same folder so llama.cpp finds the
+    // projector next to the weights. Per-file roles are left unset:
+    // `models.register` fills them in through the commons classifier, which is
+    // what tags `mmproj-*` as the vision projector.
     try {
       await RunAnywhere.models.register(
-        ModelRegistration.archive(
+        ModelRegistration.multiFile(
           id: vlmModelId,
-          name: 'SmolVLM 500M Instruct',
-          url:
-              'https://github.com/RunanywhereAI/sherpa-onnx/releases/download/runanywhere-vlm-models-v1/smolvlm-500m-instruct-q8_0.tar.gz',
-          archiveType: ArchiveType.ARCHIVE_TYPE_TAR_GZ,
-          structure: ArchiveStructure.ARCHIVE_STRUCTURE_DIRECTORY_BASED,
+          name: vlmModelName,
+          files: [
+            ModelFileDescriptor(
+              filename: 'LFM2.5-VL-450M-Q4_K_M.gguf',
+              url:
+                  'https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/1abed04b6fe71314d8c446a1371c03d7c332266d/LFM2.5-VL-450M-Q4_K_M.gguf',
+            ),
+            ModelFileDescriptor(
+              filename: 'mmproj-LFM2.5-VL-450m-BF16.gguf',
+              url:
+                  'https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/1abed04b6fe71314d8c446a1371c03d7c332266d/mmproj-LFM2.5-VL-450m-BF16.gguf',
+            ),
+          ],
           framework: InferenceFramework.INFERENCE_FRAMEWORK_LLAMA_CPP,
           category: ModelCategory.MODEL_CATEGORY_MULTIMODAL,
-          memoryRequirementBytes: 600000000,
+          memoryRequirementBytes: 700000000,
         ),
       );
     } catch (e) {
       debugPrint('Failed to register VLM model: $e');
     }
 
-    // VLM Model - LFM2.5-VL 3B (LiquidAI), multi-file: Q4_K_M weights plus the
-    // matching Q8_0 mmproj vision projector. BOTH files are required: without
-    // the mmproj the model still loads, as text-only, and silently ignores
-    // every image. Both land in the same folder so llama.cpp finds the
-    // projector next to the weights. Per-file roles are left unset:
-    // `models.register` fills them in through the commons classifier, which is
-    // what tags `mmproj-*` as the vision projector. Much heavier than SmolVLM,
-    // so it is registered alongside it instead of replacing the Vision view's
-    // default.
+    // VLM Model - LFM2.5-VL 3B (LiquidAI), the same pairing of weights and
+    // projector. Much heavier than the 450M row, so it is registered alongside
+    // it instead of replacing the Vision view's default.
     try {
       const files = [
         (
