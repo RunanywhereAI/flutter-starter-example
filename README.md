@@ -24,7 +24,7 @@ it at your own model, and you have the shape of a real app.
 | Card | SDK surface it calls | Model |
 |---|---|---|
 | Chat (text generation) | `RunAnywhere.llm.generateStream`, `llm.cancel` | Qwen3.5 0.8B |
-| Vision (image understanding) | `RunAnywhere.vlm.generateStream` with `ImageInput.file` | SmolVLM 500M |
+| Vision (image understanding) | `RunAnywhere.vlm.generateStream` with `ImageInput.file` | LFM2.5-VL 450M |
 | Speech (speech to text) | `RunAnywhere.stt.transcribe` with `AudioInput.pcm16` | Whisper Tiny EN |
 | Voice (text to speech) | `RunAnywhere.tts.speak`, `tts.playbackState`, `tts.stop` | Piper en_US lessac medium |
 | Activity (voice detection) | `RunAnywhere.vad.openStream` plus the SDK's `AudioCaptureManager` | Silero VAD |
@@ -47,7 +47,7 @@ Some behavior the table does not capture:
 - Android API 24+; the SDK's Android modules compile against SDK 36 and NDK 28.2.13676358
 - Xcode for iOS, Android Studio or the command-line SDK for Android
 
-The Apple MLX backend needs a physical iOS device; `MLX.register()` returns false on the simulator. The Qualcomm Hexagon backend needs an arm64 Snapdragon device; the app checks `QHexRT.isAvailable` before registering it. Both are skipped cleanly elsewhere, so a plain simulator run works and falls back to llama.cpp and ONNX.
+The Apple MLX backend needs a physical iOS device; `MLX.register()` returns false on the simulator. It is skipped cleanly elsewhere, so a plain simulator run works and falls back to llama.cpp and ONNX.
 
 ## Running it
 
@@ -74,9 +74,6 @@ await RunAnywhere.initialize();
 LlamaCpp.register();
 await Onnx.register();
 await MLX.register();
-if (QHexRT.isAvailable) {
-  await QHexRT.register();
-}
 
 await ModelService.registerDefaultModels();
 ```
@@ -84,7 +81,7 @@ await ModelService.registerDefaultModels();
 `ModelService` (a `ChangeNotifier` behind `provider`) owns the catalog and the download and load state. It registers models with `RunAnywhere.models.register` using three registration shapes:
 
 - `ModelRegistration.url` for single files (Qwen3.5, Silero VAD)
-- `ModelRegistration.archive` for tarballs (SmolVLM, Whisper, Piper)
+- `ModelRegistration.archive` for tarballs (Whisper, Piper)
 - `ModelRegistration.multiFile` for models that need companion files (LFM2.5-VL weights plus its mmproj projector, MiniLM model plus vocab)
 
 Loaded-model state is mirrored into a synchronous `Set<ModelCategory>` because `RunAnywhere.models.state()` is async and widget `build()` needs an answer immediately. `refreshLoadedModels()` re-syncs it after every load or unload.
@@ -117,7 +114,7 @@ The app is dark theme only. `AppTheme.darkTheme` is Material 3 with Inter for bo
 
 ## SDK packages
 
-Pinned at `^0.20.19`, which is the latest version of all five on pub.dev.
+Pinned at `^0.21.0`.
 
 | Package | Role |
 |---|---|
@@ -125,7 +122,6 @@ Pinned at `^0.20.19`, which is the latest version of all five on pub.dev.
 | `runanywhere_llamacpp` | llama.cpp backend for LLM and VLM |
 | `runanywhere_onnx` | Sherpa and ONNX backend for STT, TTS, VAD, and embeddings |
 | `runanywhere_mlx` | Apple MLX backend, physical iOS devices only |
-| `runanywhere_qhexrt` | Qualcomm Hexagon NPU backend, Android arm64 only |
 
 ## Models
 
@@ -137,14 +133,14 @@ downloads without saying what it is.
 | Model | Category | Size |
 |---|---|---|
 | Qwen3.5 0.8B Q4_K_M | Language | 533 MB |
-| SmolVLM 500M Instruct | Multimodal | 600 MB |
+| LFM2.5-VL 450M (Q4_K_M + mmproj) | Multimodal | 420 MB |
 | LFM2.5-VL 3B (Q4_K_M + mmproj) | Multimodal | 2.26 GB |
 | Sherpa Whisper Tiny EN | Speech recognition | 75 MB |
 | Piper TTS en_US lessac medium | Speech synthesis | 65 MB |
 | Silero VAD | Voice activity | 2.3 MB |
 | all-MiniLM-L6-v2 | Embedding | 25.5 MB |
 
-LFM2.5-VL is registered but no screen selects it. `downloadAndLoadVLM` takes a `modelId` that defaults to SmolVLM; pass `ModelService.vlmLfm25ModelId` to route the Vision screen through the larger model instead.
+LFM2.5-VL 3B is registered but no screen selects it. `downloadAndLoadVLM` takes a `modelId` that defaults to the 450M model; pass `ModelService.vlmLfm25ModelId` to route the Vision screen through the larger model instead.
 
 ## Adding your own model
 

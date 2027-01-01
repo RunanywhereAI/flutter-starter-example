@@ -46,7 +46,7 @@ final List<_OrgRule> _rules = <_OrgRule>[
   // Muse Glimmer is Meta's, per the catalog row's own name.
   _OrgRule(const ModelOrg('meta', 'Meta'), RegExp(r'llama|muse-glimmer|muse_glimmer')),
   _OrgRule(const ModelOrg('alibaba', 'Alibaba'), RegExp(r'qwen')),
-  _OrgRule(const ModelOrg('liquid', 'Liquid AI'), RegExp(r'lfm2')),
+  _OrgRule(const ModelOrg('liquid', 'Liquid AI'), RegExp(r'lfm')),
   _OrgRule(const ModelOrg('mistral', 'Mistral AI'), RegExp(r'mistral|ministral')),
   _OrgRule(const ModelOrg('hugging-face', 'Hugging Face'), RegExp(r'smollm|smolvlm')),
   _OrgRule(const ModelOrg('openai', 'OpenAI'), RegExp(r'whisper')),

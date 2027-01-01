@@ -284,7 +284,7 @@ class HomeView extends StatelessWidget {
             context,
             icon: Icons.center_focus_strong_rounded,
             title: 'VLM',
-            value: 'SmolVLM 500M',
+            value: 'LFM2.5-VL 450M',
           ),
           const SizedBox(height: 12),
           _buildInfoRow(
