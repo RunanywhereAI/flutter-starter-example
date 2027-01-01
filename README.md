@@ -133,7 +133,7 @@ downloads without saying what it is.
 | Model | Category | Size |
 |---|---|---|
 | Qwen3.5 0.8B Q4_K_M | Language | 533 MB |
-| LFM2.5-VL 450M (Q4_K_M + mmproj) | Multimodal | 420 MB |
+| LFM2.5-VL 450M (Q4_K_M + mmproj) | Multimodal | 700 MB |
 | LFM2.5-VL 3B (Q4_K_M + mmproj) | Multimodal | 2.26 GB |
 | Sherpa Whisper Tiny EN | Speech recognition | 75 MB |
 | Piper TTS en_US lessac medium | Speech synthesis | 65 MB |
