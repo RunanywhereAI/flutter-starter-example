@@ -419,6 +419,7 @@ class _KnowledgeViewState extends State<KnowledgeView> {
         question,
         options: RagQueryOptions(
           generation: LlmOptions(
+            topP: 0.9, // the default of document questions, LlmOptions has 1.0
             reasoning: const ReasoningOptions(
               mode: ReasoningMode.REASONING_MODE_OFF,
             ),
