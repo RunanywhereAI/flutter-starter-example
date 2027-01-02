@@ -413,7 +413,18 @@ class _KnowledgeViewState extends State<KnowledgeView> {
       if (session == null) {
         throw StateError('No document has been ingested yet');
       }
-      final result = await session.query(question);
+      // With reasoning on, a small model can spend the whole token limit on its
+      // thoughts, and the answer comes back empty.
+      final result = await session.query(
+        question,
+        options: RagQueryOptions(
+          generation: LlmOptions(
+            reasoning: const ReasoningOptions(
+              mode: ReasoningMode.REASONING_MODE_OFF,
+            ),
+          ),
+        ),
+      );
       if (!mounted) return;
       setState(() {
         pair.answer = result.answer;
