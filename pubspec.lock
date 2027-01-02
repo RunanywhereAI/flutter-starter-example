@@ -583,34 +583,34 @@ packages:
     dependency: "direct main"
     description:
       name: runanywhere
-      sha256: a89fe58348c17e87559b9803576d3db909c00ff361ec9d85cdbfd63d92aaecb8
+      sha256: dd0e8c68ce8fda0ce085a3b7cd639d134b5aa61bbeac29f4dc37d972ba43ea73
       url: "https://pub.dev"
     source: hosted
-    version: "0.21.0"
+    version: "0.21.2"
   runanywhere_llamacpp:
     dependency: "direct main"
     description:
       name: runanywhere_llamacpp
-      sha256: "1eab3fb5232bc33f3d7ac09a971e08e841c5552610af3c4ab1d71b048d0d2ec5"
+      sha256: "1c8ef06d73396936cf6d91f5f1952f20189839522094366e13566948cb8290a0"
       url: "https://pub.dev"
     source: hosted
-    version: "0.21.0"
+    version: "0.21.2"
   runanywhere_mlx:
     dependency: "direct main"
     description:
       name: runanywhere_mlx
-      sha256: ce96153dc2a672f100115e0ce6811c07667e3746bc2d770c845abb0095124bff
+      sha256: "57429d16a5c35b1d24360e2dca022484bb6996ccd653f7de73021f8411c1d5ce"
       url: "https://pub.dev"
     source: hosted
-    version: "0.21.0"
+    version: "0.21.2"
   runanywhere_onnx:
     dependency: "direct main"
     description:
       name: runanywhere_onnx
-      sha256: "12e4fdebe032657c4fa243e1c4bd9f0b867f30b7ba2c68b5f0f13d300d54d935"
+      sha256: a703aba5f897b6c41837f18be63cd58b1d243012b2cdd059bd05c9770d0c90b9
       url: "https://pub.dev"
     source: hosted
-    version: "0.21.0"
+    version: "0.21.2"
   shared_preferences:
     dependency: transitive
     description:

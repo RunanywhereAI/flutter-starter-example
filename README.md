@@ -114,7 +114,7 @@ The app is dark theme only. `AppTheme.darkTheme` is Material 3 with Inter for bo
 
 ## SDK packages
 
-Pinned at `^0.21.0`.
+Pinned at `^0.21.2`.
 
 | Package | Role |
 |---|---|
